@@ -97,7 +97,7 @@ fun PokemonHeader(name:String, number:Int, fav:Boolean){
 fun Greeting(pokemon: Pokemon, modifier: Modifier = Modifier) {
     Column(
         Modifier
-            .background(Color(0xFFE3350D), RectangleShape)
+            .background(Color.Yellow, RectangleShape)
             .fillMaxSize()
     ) {
         Row(

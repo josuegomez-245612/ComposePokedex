@@ -36,7 +36,6 @@ fun PokemonNavigation(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                 contentDescription = "Previous",
-                tint = Color.White,
                 modifier = Modifier.size(24.dp)
             )
             Image(
@@ -47,13 +46,11 @@ fun PokemonNavigation(
             Column {
                 Text(
                     text = name,
-                    color = Color.White,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "#${number.toString().padStart(3, '0')}",
-                    color = Color.White.copy(alpha = 0.7f),
                     fontSize = 12.sp
                 )
             }
@@ -61,13 +58,11 @@ fun PokemonNavigation(
             Column(horizontalAlignment = Alignment.End) {
                 Text(
                     text = name,
-                    color = Color.White,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "#${number.toString().padStart(3, '0')}",
-                    color = Color.White.copy(alpha = 0.7f),
                     fontSize = 12.sp
                 )
             }
@@ -79,7 +74,6 @@ fun PokemonNavigation(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                 contentDescription = "Next",
-                tint = Color.White,
                 modifier = Modifier.size(24.dp)
             )
         }
