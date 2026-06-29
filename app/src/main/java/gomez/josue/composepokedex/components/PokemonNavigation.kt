@@ -1,5 +1,8 @@
 package gomez.josue.composepokedex.components
 
+import android.graphics.BitmapFactory
+import android.util.TypedValue
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,12 +12,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -23,11 +29,36 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun PokemonNavigation(
     position: String,
-    image: Int,
+    @DrawableRes image: Int,
     name: String,
     number: Int,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
+    val res = context.resources
+
+    val isVector = remember(image) {
+        if (image == 0) return@remember false
+        val value = TypedValue()
+        res.getValue(image, value, true)
+        value.string?.endsWith(".xml") == true
+    }
+
+    val painter: Painter? = if (isVector) {
+        painterResource(id = image)
+    } else {
+        remember(image) {
+            try {
+                if (image != 0) {
+                    val bitmap = BitmapFactory.decodeResource(res, image)
+                    bitmap?.let { BitmapPainter(it.asImageBitmap()) }
+                } else null
+            } catch (e: Exception) {
+                null
+            }
+        }
+    }
+
     Row(
         modifier = modifier.padding(8.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -38,11 +69,13 @@ fun PokemonNavigation(
                 contentDescription = "Previous",
                 modifier = Modifier.size(24.dp)
             )
-            Image(
-                painter = painterResource(id = image),
-                contentDescription = name,
-                modifier = Modifier.size(40.dp).padding(horizontal = 4.dp)
-            )
+            if (painter != null) {
+                Image(
+                    painter = painter,
+                    contentDescription = name,
+                    modifier = Modifier.size(40.dp).padding(horizontal = 4.dp)
+                )
+            }
             Column {
                 Text(
                     text = name,
@@ -66,11 +99,13 @@ fun PokemonNavigation(
                     fontSize = 12.sp
                 )
             }
-            Image(
-                painter = painterResource(id = image),
-                contentDescription = name,
-                modifier = Modifier.size(40.dp).padding(horizontal = 4.dp)
-            )
+            if (painter != null) {
+                Image(
+                    painter = painter,
+                    contentDescription = name,
+                    modifier = Modifier.size(40.dp).padding(horizontal = 4.dp)
+                )
+            }
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                 contentDescription = "Next",
