@@ -108,13 +108,13 @@ fun Greeting(pokemon: Pokemon, modifier: Modifier = Modifier) {
         ) {
             PokemonNavigation(
                 position = "left",
-                image = R.drawable.pikachu,
+                image = R.drawable.arbok,
                 name = "Arbok",
                 number = 24
             )
             PokemonNavigation(
                 position = "right",
-                image = R.drawable.pikachu,
+                image = R.drawable.raichu,
                 name = "Raichu",
                 number = 26
             )
