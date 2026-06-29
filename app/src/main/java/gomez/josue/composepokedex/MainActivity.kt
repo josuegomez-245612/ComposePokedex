@@ -32,6 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import gomez.josue.composepokedex.components.Habilidad
+import gomez.josue.composepokedex.components.PokemonNavigation
 import gomez.josue.composepokedex.domain.Pokemon
 import gomez.josue.composepokedex.ui.theme.ComposePokedexTheme
 class MainActivity : ComponentActivity() {
@@ -94,10 +95,42 @@ fun PokemonHeader(name:String, number:Int, fav:Boolean){
 }
 @Composable
 fun Greeting(pokemon: Pokemon, modifier: Modifier = Modifier) {
-   Column(Modifier.background(Color.Yellow, RectangleShape)){
-       PokemonHeader(pokemon.nombre,pokemon.numero,pokemon.favorito)
-       PokemonCard(pokemon.nombre,pokemon.numero,pokemon.descripcion,pokemon.tipo,pokemon.peso,pokemon.altura,pokemon.habilidad,pokemon.imagen)
-   }
+    Column(
+        Modifier
+            .background(Color(0xFFE3350D), RectangleShape)
+            .fillMaxSize()
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            PokemonNavigation(
+                position = "left",
+                image = R.drawable.pikachu,
+                name = "Arbok",
+                number = 24
+            )
+            PokemonNavigation(
+                position = "right",
+                image = R.drawable.pikachu,
+                name = "Raichu",
+                number = 26
+            )
+        }
+        PokemonHeader(pokemon.nombre, pokemon.numero, pokemon.favorito)
+        PokemonCard(
+            pokemon.nombre,
+            pokemon.numero,
+            pokemon.descripcion,
+            pokemon.tipo,
+            pokemon.peso,
+            pokemon.altura,
+            pokemon.habilidad,
+            pokemon.imagen
+        )
+    }
 }
 @Composable
 fun PokemonCard(name:String, number:Int,descripcion:String,tipo:String, peso:Float,altura:Float,habilidad:String,image:Int){
